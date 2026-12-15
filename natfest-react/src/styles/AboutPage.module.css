@@ -15,6 +15,11 @@
   margin-bottom: var(--space-2xl);
 }
 
+/* --- Story Carousel --- */
+.storySection {
+  margin-bottom: var(--space-2xl);
+}
+
 /* --- LOROS Letter Section --- */
 .lorosSection {
   margin-bottom: var(--space-3xl);
