@@ -2,10 +2,11 @@ import React from 'react'
 import useSanityQuery from '../hooks/useSanityQuery'
 import LorosLetter from '../components/about/LorosLetter'
 import TeamMember from '../components/about/TeamMember'
+import StoryCarousel from '../components/about/StoryCarousel'
 import styles from '../styles/AboutPage.module.css'
 
 const TEAM_MEMBERS_QUERY = `*[_type == "teamMember"] | order(displayOrder asc) { _id, name, bio, "photoUrl": photo.asset->url, displayOrder }`
-const SITE_SETTINGS_QUERY = `*[_type == "siteSettings"][0] { lorosLetterIntro, lorosLetterFull }`
+const SITE_SETTINGS_QUERY = `*[_type == "siteSettings"][0] { lorosLetterIntro, lorosLetterFull, "storyImages": aboutStoryImages[defined(asset)]{ _key, alt, "url": asset->url } }`
 
 function AboutPage() {
   const {
@@ -25,6 +26,13 @@ function AboutPage() {
   return (
     <div className={styles.page}>
       <h1 className={styles.pageHeading}>About Us</h1>
+
+      {/* Story Carousel */}
+      {siteSettings?.storyImages?.length > 0 && (
+        <div className={styles.storySection}>
+          <StoryCarousel images={siteSettings.storyImages} />
+        </div>
+      )}
 
       {/* LOROS Letter Section */}
       <section className={styles.lorosSection}>

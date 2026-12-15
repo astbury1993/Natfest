@@ -94,6 +94,36 @@ export default {
       description: 'Text shown above the countdown (e.g. "Natfest 2027"). Also used as the fallback message if no event date is set.',
     },
     {
+      name: 'aboutStoryImages',
+      title: 'About Page Story Images',
+      type: 'array',
+      description:
+        'Images shown in the scrolling carousel above the LOROS letter on the About page. Drag to reorder; they play in this order.',
+      of: [
+        {
+          type: 'image',
+          options: { hotspot: true },
+          fields: [
+            {
+              name: 'alt',
+              title: 'Alt text',
+              type: 'string',
+              description: 'Describe the image for people using screen readers.',
+              validation: (Rule) => Rule.required().max(150),
+            },
+            {
+              name: 'caption',
+              title: 'Caption',
+              type: 'string',
+              // No longer shown on the site; kept hidden so existing values don't
+              // trigger "unknown field" warnings in the Studio.
+              hidden: true,
+            },
+          ],
+        },
+      ],
+    },
+    {
       name: 'lorosLetterIntro',
       title: 'LOROS Letter Intro',
       type: 'text',
